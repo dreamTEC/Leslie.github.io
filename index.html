@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leslie Mena Enriquez - CV Profesional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #1a2b4a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cv-container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0a1929 0%, #1e3a5f 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 5px solid #64b5f6;
+            margin-bottom: 20px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 4em;
+            color: #0a1929;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+            background: #fff;
+        }
+
+        .sidebar {
+            background: #f8faff;
+            padding: 35px 25px;
+            border-right: 1px solid #e0e7ff;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #0a1929;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "●";
+            color: #2563eb;
+            font-size: 1.2em;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .skill-percent {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+            position: relative;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: attr(style); }
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(37,99,235,0.3);
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37,99,235,0.4);
+        }
+
+        .languages {
+            list-style: none;
+        }
+
+        .languages li {
+            margin-bottom: 15px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .language-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .language-level {
+            color: #2563eb;
+            font-weight: 500;
+            background: #e0f2fe;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .main-content {
+            padding: 35px 30px;
+            background: white;
+        }
+
+        .profile-summary {
+            background: linear-gradient(135deg, #f0f9ff, #e6f0ff);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            color: #1e293b;
+            line-height: 1.7;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-size: 1.05em;
+        }
+
+        .job-item, .education-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .job-item:hover, .education-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #2563eb;
+        }
+
+        .job-title, .education-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .company, .institution {
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .date {
+            color: #64748b;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        .description {
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        .projects-section {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .projects-list {
+            list-style: none;
+        }
+
+        .projects-list li {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border-left: 4px solid #2563eb;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-top: 8px;
+        }
+
+        .footer {
+            background: #0a1929;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.95em;
+            border-top: 1px solid #1e3a5f;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e0e7ff;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+            <div class="profile-img">
+                👩‍💻
+            </div>
+            <h1>Leslie Mena Enriquez</h1>
+        </div>
+
+        <div class="content">
+            <!-- SIDEBAR IZQUIERDA - SOLO HABILIDADES -->
+            <div class="sidebar">
+                <div class="section">
+                    <h3 class="section-title">Habilidades Técnicas</h3>
+                    
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">SQL Server</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Excel</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">C# / .NET</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Java</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML5 & CSS</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-percent">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Competencias</h3>
+                    <div class="badge-container">
+                        <span class="badge">📚 Aprendizaje rápido</span>
+                        <span class="badge">🔄 Adaptabilidad</span>
+                        <span class="badge">🔍 Resolución de problemas</span>
+                        <span class="badge">✅ Responsabilidad</span>
+                        <span class="badge">🤝 Honestidad</span>
+                        <span class="badge">⏰ Puntualidad</span>
+                        <span class="badge">👥 Trabajo en equipo</span>
+                        <span class="badge">💪 Esfuerzo constante</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Idiomas</h3>
+                    <ul class="languages">
+                        <li>
+                            <span class="language-name">Español</span>
+                            <span class="language-level">Nativo</span>
+                        </li>
+                        <li>
+                            <span class="language-name">Inglés</span>
+                            <span class="language-level">Intermedio (B1)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CONTENIDO PRINCIPAL DERECHA - EXPERIENCIAS Y CONOCIMIENTOS -->
+            <div class="main-content">
+                <div class="profile-summary">
+                    <strong>🌟 Sobre mí</strong><br><br>
+                    Profesional comprometida con el aprendizaje continuo y el crecimiento profesional. Me guío por valores como la responsabilidad, la honestidad, el esfuerzo constante y la puntualidad. Busco una oportunidad donde pueda demostrar mis habilidades y contribuir al éxito del equipo.
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">Experiencia Laboral</h3>
+                    
+                    <div class="job-item">
+                        <div class="job-title">Asistente de Almacén</div>
+                        <div class="company">Dinet</div>
+                        <div class="date">Ene 2025 - Oct 2025</div>
+                        <div class="description">
+                            Responsable del control de inventario, recepción y despacho de mercancías. Manejo de sistemas de gestión de almacén, asegurando la precisión en los registros de entrada y salida de productos. Coordinación con el equipo de logística para optimizar procesos de almacenamiento y distribución.
+                        </div>
+                    </div>
+
+                    <div class="job-item">
+                        <div class="job-title">Operaria de Centro de Distribución</div>
+                        <div class="company">Supremo</div>
+                        <div class="date">Abr 2024 - Dic 2024</div>
+                        <div class="description">
+                            Empaquetado de productos, limpieza y mantenimiento del área de trabajo, conteo y registro diario de unidades producidas. Contribuí al cumplimiento de metas diarias, asegurando precisión en registros y un ambiente de trabajo ordenado y eficiente.
+                        </div>
+                    </div>
+
+                    <div class="job-item">
+                        <div class="job-title">Cajera / Mesera</div>
+                        <div class="company">Restaurante Mayo</div>
+                        <div class="date">Feb 2023 - Nov 2023</div>
+                        <div class="description">
+                            Atención cordial y eficiente a clientes, gestión de pedidos, entrega de alimentos y bebidas. Mantenimiento del orden y limpieza del área de trabajo, contribuyendo a una experiencia agradable para los clientes y al buen funcionamiento del equipo.
+                        </div>
+                    </div>
+                </div>
+
+             
+
+                <div class="section">
+                    <h3 class="section-title">Conocimientos de Programación</h3>
+                    
+                    <div class="projects-section">
+                        <div style="margin-bottom: 20px;">
+                            <span class="tech-tag">C#</span>
+                            <span class="tech-tag">.NET Framework</span>
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">SQL Server</span>
+                        </div>
+
+                        <ul class="projects-list">
+                            <li>
+                                <strong>📦 Sistema de Gestión de Productos</strong><br>
+                                Desarrollo de una aplicación en C# con .NET Framework y conexión a SQL Server local para gestionar productos en una base de datos. Implementación de operaciones CRUD.
+                            </li>
+                            <li>
+                                <strong>🌐 Página Web Personal</strong><br>
+                                Creación de una página web responsive con HTML, CSS y JavaScript, demostrando habilidades en desarrollo front-end.
+                            </li>
+                            <li>
+                                <strong>📊 Proyectos con Java</strong><br>
+                                Desarrollo de aplicaciones de escritorio en Java, implementando lógica de negocio y conexión a bases de datos.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2026 Leslie Mena Enriquez - CV Profesional
+        </div>
+    </div>
+</body>
+</html>
